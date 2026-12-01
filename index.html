@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Bank ATM Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<div class="atm">
+
+
+<!-- ATM MAIN AREA -->
+
+<div class="atm-main">
+
+
+<!-- SCREEN -->
+
+<div class="screen-area">
+
+<div class="screen">
+
+
+<!-- LEFT SIDE BUTTONS -->
+
+<div class="side-btns left">
+
+<button class="side-btn" onclick="selectOpt(0)">▶</button>
+<button class="side-btn" onclick="selectOpt(1)">▶</button>
+<button class="side-btn" onclick="selectOpt(2)">▶</button>
+
+</div>
+
+
+
+<!-- SCREEN CONTENT -->
+
+<div id="content">
+
+
+
+<!-- WELCOME SCREEN -->
+
+<div id="scr-welcome" class="screen-page">
+
+<h2>WELCOME TO</h2>
+
+<h1>SMART BANK</h1>
+
+<br>
+
+<p>
+Please Insert Your Card
+</p>
+
+<br>
+
+<div class="card-animation">
+
+💳
+
+</div>
+
+<p>
+Click Card Slot
+</p>
+
+</div>
+
+
+
+
+
+<!-- LANGUAGE SCREEN -->
+
+<div id="scr-lang" class="screen-page hidden">
+
+<h2>Select Language</h2>
+
+
+<button class="lang-btn" onclick="setLang('en')">
+English
+</button>
+
+
+<button class="lang-btn" onclick="setLang('ur')">
+اردو
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PIN SCREEN -->
+
+<div id="scr-pin" class="screen-page hidden">
+
+
+<h2>ENTER PIN</h2>
+
+
+<div class="pin-box">
+
+
+<span class="pin-digit">_</span>
+<span class="pin-digit">_</span>
+<span class="pin-digit">_</span>
+<span class="pin-digit">_</span>
+
+
+</div>
+
+
+<p id="attempts"></p>
+
+
+<p>
+Press ENTER
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MENU SCREEN -->
+
+<div id="scr-menu" class="screen-page hidden">
+
+
+<h2>
+SELECT TRANSACTION
+</h2>
+
+
+
+<div class="menu-grid">
+
+
+<button class="green-btn"
+onclick="showDeposit()">
+Deposit
+</button>
+
+
+<button class="green-btn"
+onclick="showWithdraw()">
+Cash Withdraw
+</button>
+
+
+
+<button class="green-btn"
+onclick="showPinChange()">
+Change PIN
+</button>
+
+
+
+<button class="green-btn"
+onclick="showMiniStatement()">
+Mini Statement
+</button>
+
+
+
+<button class="green-btn"
+onclick="showBalance()">
+Balance Inquiry
+</button>
+
+
+
+<button class="green-btn"
+onclick="exitATM()">
+Exit
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- BALANCE SCREEN -->
+
+<div id="scr-balance" class="screen-page hidden">
+
+
+<h2>
+ACCOUNT BALANCE
+</h2>
+
+
+<div class="balance-box">
+
+<h3>
+Available Balance
+</h3>
+
+
+<h1>
+Rs.
+<span id="balShow">
+25000
+</span>
+
+</h1>
+
+
+<p id="balTime"></p>
+
+
+</div>
+
+
+<p>
+Press CANCEL
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- WITHDRAW SCREEN -->
+
+<div id="scr-withdraw" class="screen-page hidden">
+
+
+<h2>
+CASH WITHDRAWAL
+</h2>
+
+
+
+<div class="amount-grid">
+
+
+<button onclick="doWithdraw(500)">
+500
+</button>
+
+
+<button onclick="doWithdraw(1000)">
+1000
+</button>
+
+
+<button onclick="doWithdraw(5000)">
+5000
+</button>
+
+
+<button onclick="customAmount()">
+Other
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PROCESS SCREEN -->
+
+<div id="scr-process" class="screen-page hidden">
+
+
+<h2>
+PROCESSING...
+</h2>
+
+
+<div class="loader"></div>
+
+
+<p>
+Please Wait
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MINI STATEMENT -->
+
+<div id="scr-statement" class="screen-page hidden">
+
+
+<h2>
+MINI STATEMENT
+</h2>
+
+
+<div id="statementList">
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PIN CHANGE -->
+
+<div id="scr-pinchange" class="screen-page hidden">
+
+
+<h2>
+CHANGE PIN
+</h2>
+
+
+<p>
+Enter New PIN
+</p>
+
+
+<input id="newPin"
+maxlength="4"
+type="password">
+
+
+<button onclick="changePin()">
+SAVE
+</button>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- RIGHT SIDE BUTTONS -->
+
+<div class="side-btns right">
+
+<button class="side-btn" onclick="selectOpt(3)">
+◀
+</button>
+
+
+<button class="side-btn" onclick="selectOpt(4)">
+◀
+</button>
+
+
+<button class="side-btn" onclick="selectOpt(5)">
+◀
+</button>
+
+
+<button class="side-btn" onclick="selectOpt(6)">
+◀
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- RIGHT ATM PANEL -->
+
+<div class="right-slots">
+
+
+<div class="slot-box">
+
+<div class="slot-label">
+RECEIPT
+</div>
+
+
+<div class="receipt-slot">
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="slot-box"
+onclick="insertCard()">
+
+
+<div class="slot-label">
+CARD
+</div>
+
+
+<div class="card-slot"
+id="cardSlot">
+
+CARD
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CASH DISPENSER -->
+
+<div class="cash-area">
+
+
+<div class="cash-label">
+CASH DISPENSER
+</div>
+
+
+<div class="cash-slot">
+
+<div id="cashNotes"
+class="hidden">
+
+💵💵💵
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- KEYPAD -->
+
+
+<div class="keypad-area">
+
+
+<div class="keypad">
+
+
+<button onclick="keyPress('1')">
+1
+</button>
+
+<button onclick="keyPress('2')">
+2
+</button>
+
+<button onclick="keyPress('3')">
+3
+</button>
+
+
+
+<button class="cancel"
+onclick="keyCancel()">
+CANCEL
+</button>
+
+
+
+<button onclick="keyPress('4')">
+4
+</button>
+
+<button onclick="keyPress('5')">
+5
+</button>
+
+<button onclick="keyPress('6')">
+6
+</button>
+
+
+
+<button class="clear"
+onclick="keyClear()">
+CLEAR
+</button>
+
+
+
+<button onclick="keyPress('7')">
+7
+</button>
+
+<button onclick="keyPress('8')">
+8
+</button>
+
+<button onclick="keyPress('9')">
+9
+</button>
+
+
+
+<button class="enter"
+onclick="keyEnter()">
+ENTER
+</button>
+
+
+
+
+<button>
+*
+</button>
+
+
+<button onclick="keyPress('0')">
+0
+</button>
+
+
+<button>
+#
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+<script src="./index.js"></script>
+
+
+</body>
+</html>
